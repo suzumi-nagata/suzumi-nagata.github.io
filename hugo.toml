@@ -49,6 +49,11 @@ url = '/garden/'
 weight = 35
 
 [[menus.main]]
+name = 'Tools'
+url = '/tools/'
+weight = 38
+
+[[menus.main]]
 name = 'About'
 url = '/about/'
 weight = 40

@@ -1,0 +1,53 @@
+{{ define "main" }}
+  <div class="list-container">
+    <header class="list-header">
+      <h1 class="list-title">
+        <span class="list-title-line2">{{ .Title | upper }}</span>
+      </h1>
+      {{ if .Description }}
+        <p class="list-description">{{ .Description }}</p>
+      {{ end }}
+    </header>
+
+    {{ if .Content }}
+      <div class="post-content-main" style="margin-bottom: 2rem;">
+        {{ .Content }}
+      </div>
+    {{ end }}
+
+    {{ with .Params.tools }}
+      <div class="posts-list">
+        {{ range . }}
+          <article class="post-card" data-post-url="{{ .url }}">
+            <div class="post-content">
+              <h3 class="post-title">
+                <a href="{{ .url }}" onclick="event.stopPropagation();">{{ .name }}</a>
+              </h3>
+
+              {{ if .description }}
+                <p class="post-description">{{ .description }}</p>
+              {{ end }}
+
+              <div class="post-meta-inline" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:0.75rem;">
+                <a href="{{ .url }}" onclick="event.stopPropagation();">Open tool ↗</a>
+                {{ if .repo }}
+                  <a href="{{ .repo }}" target="_blank" rel="noopener" onclick="event.stopPropagation();">Source</a>
+                {{ end }}
+              </div>
+
+              {{ with .tags }}
+                <div class="post-tags-inline">
+                  {{ range . }}
+                    <span class="post-tag">{{ . }}</span>
+                  {{ end }}
+                </div>
+              {{ end }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    {{ partial "back-to-home.html" . }}
+  </div>
+{{ end }}
